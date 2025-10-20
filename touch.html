@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>CB Quick - Side Menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #f5f5f5;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      font-family: system-ui, sans-serif;
+      user-select: none;
+    }
+
+    .background-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 0;
+    }
+
+    .center-image {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      width: 250px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+ #cb-quick-button {
+  position: fixed;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  width: 40px;      /* تم التغيير */
+  height: 40px;     /* تم التغيير */
+  border-radius: 50%;
+  background: url('https://i.suar.me/5LvxK/l') no-repeat center center / cover;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+
+
+    #cb-quick-button:active,
+    #cb-quick-button.dragging {
+      transform: scale(1.15);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    #menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s;
+    }
+
+    #menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ✅ تصغير القائمة */
+    #cb-quick-menu-panel {
+      position: fixed;
+      z-index: 1000;
+      width: 220px; /* كان 280 */
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(15px);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.8);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #cb-quick-menu-panel.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 10px; /* كان 15 */
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+      padding: 6px 4px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+
+    .menu-item:hover {
+      background: rgba(0, 0, 0, 0.1);
+      transform: scale(1.05);
+    }
+
+    /* ✅ تصغير الأيقونات والنص */
+    .menu-item svg {
+      width: 22px; /* كان 32 */
+      height: 22px;
+      stroke: #8B0000;
+      stroke-width: 1.5;
+    }
+
+    .menu-item-label {
+      font-size: 10px; /* كان 12 */
+      font-weight: 500;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background-overlay"></div>
+
+  <img src="https://i.suar.me/rp6jp/l" alt="Centered Image" class="center-image">
+
+  <div id="cb-quick-button"></div>
+
+  <div id="menu-overlay"></div>
+
+  <!-- ✅ القائمة المصغّرة -->
+  <div id="cb-quick-menu-panel">
+    <div class="menu-grid">
+      <!-- العنصر الأول -->
+      <a href="#" class="menu-item" onclick="alert('دفع البطاقة')">
+        <svg fill="none" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" 
+          d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3.375M3.75 21h16.5a2.25 2.25 0 002.25-2.25V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z" />
+        </svg>
+        <span class="menu-item-label">دفع البطاقة</span>
+      </a>
+
+       <a href="#" class="menu-item" onclick="alert('Action: Repeat Transfer')">
+            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0011.664 0l3.181-3.183m-17.844 0L2.985 16.5M21 8.25l-3.181-3.182a8.25 8.25 0 00-11.664 0L3 8.25m18 0L21 11.25" /></svg>
+            <span class="menu-item-label">تحويل متكرر</span>
+        </a>
+        <a href="#" class="menu-item" onclick="alert('Action: Check Balance')">
+            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.75A.75.75 0 013 4.5h.75m0 0h.75A.75.75 0 015.25 6v.75m0 0h-.75A.75.75 0 013.75 6v-.75m9 12l-3-3m0 0l-3 3m3-3v12.75" /></svg>
+            <span class="menu-item-label">الرصيد</span>
+        </a>
+        <a href="#" class="menu-item" onclick="alert('Action: Get IBAN')">
+            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m5.231 13.5h-3.046a2.25 2.25 0 00-2.25 2.25c0 1.242.99 2.25 2.25 2.25h3.046c1.242 0 2.25-.99 2.25-2.25c0-1.242-.99-2.25-2.25-2.25z" /></svg>
+            <span class="menu-item-label">رقم IBAN</span>
+        </a>
+        <a href="#" class="menu-item" onclick="alert('Action: New Card')">
+            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.658-.463 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+            <span class="menu-item-label">بطاقة جديدة</span>
+        </a>
+        <a href="#" class="menu-item" onclick="alert('Action: Customize')">
+            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span class="menu-item-label">تخصيص</span>
+        </a>
+
+         <a href="#" class="menu-item" onclick="alert('قائمة المزيد')">
+        <svg fill="none" viewBox="0 0 24 24">
+          <circle cx="12" cy="6" r="1.5" />
+          <circle cx="12" cy="12" r="1.5" />
+          <circle cx="12" cy="18" r="1.5" />
+        </svg>
+        <span class="menu-item-label">المزيد</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const button = document.getElementById('cb-quick-button');
+    const menuPanel = document.getElementById('cb-quick-menu-panel');
+    const overlay = document.getElementById('menu-overlay');
+
+    let isDragging = false;
+    let hasMoved = false;
+    let offsetX, offsetY;
+
+    button.addEventListener('mousedown', dragStart);
+    button.addEventListener('touchstart', dragStart, { passive: false });
+
+    function dragStart(e) {
+      e.preventDefault();
+      isDragging = true;
+      hasMoved = false;
+      button.classList.add('dragging');
+
+      const event = e.touches ? e.touches[0] : e;
+      const rect = button.getBoundingClientRect();
+      offsetX = event.clientX - rect.left;
+      offsetY = event.clientY - rect.top;
+
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('touchmove', onDrag, { passive: false });
+      document.addEventListener('mouseup', dragEnd);
+      document.addEventListener('touchend', dragEnd);
+    }
+
+    function onDrag(e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      hasMoved = true;
+
+      const event = e.touches ? e.touches[0] : e;
+      let x = event.clientX - offsetX;
+      let y = event.clientY - offsetY;
+
+      x = Math.max(0, Math.min(x, window.innerWidth - button.offsetWidth));
+      y = Math.max(0, Math.min(y, window.innerHeight - button.offsetHeight));
+
+      button.style.left = `${x}px`;
+      button.style.top = `${y}px`;
+      button.style.right = 'auto';
+      button.style.bottom = 'auto';
+    }
+
+    function dragEnd() {
+      isDragging = false;
+      button.classList.remove('dragging');
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('touchmove', onDrag);
+    }
+
+    button.addEventListener('click', (e) => {
+      if (hasMoved) return;
+      if (menuPanel.classList.contains('active')) {
+        menuPanel.classList.remove('active');
+        overlay.classList.remove('active');
+      } else {
+        menuPanel.classList.add('active');
+        overlay.classList.add('active');
+        const rect = button.getBoundingClientRect();
+        menuPanel.style.left = `${rect.left - 230}px`;
+        menuPanel.style.top = `${rect.top}px`;
+      }
+    });
+
+    overlay.addEventListener('click', () => {
+      menuPanel.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
